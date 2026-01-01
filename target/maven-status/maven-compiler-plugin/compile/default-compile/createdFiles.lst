@@ -1,0 +1,9 @@
+com\example\banqueservice\BanqueServiceApplication.class
+com\example\banqueservice\CompteRepository.class
+com\example\banqueservice\Compte.class
+com\example\banqueservice\Transaction.class
+com\example\banqueservice\TransactionRepository.class
+com\example\banqueservice\TypeCompte.class
+com\example\banqueservice\CompteControllerGraphQL.class
+com\example\banqueservice\TransactionRequest.class
+com\example\banqueservice\TypeTransaction.class

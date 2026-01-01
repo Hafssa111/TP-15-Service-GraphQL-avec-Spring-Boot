@@ -1,0 +1,79 @@
+# Énumération pour les types de comptes
+enum TypeCompte {
+    COURANT
+    EPARGNE
+}
+
+# Énumération pour les types de transactions
+enum TypeTransaction {
+    DEPOT
+    RETRAIT
+}
+
+# Type principal pour les comptes
+type Compte {
+    id: ID
+    solde: Float
+    dateCreation: String
+    type: TypeCompte
+}
+
+# Type pour les transactions
+type Transaction {
+    id: ID
+    montant: Float
+    date: String
+    type: TypeTransaction
+    compte: Compte
+}
+
+# Type pour les statistiques des soldes
+type SoldeStats {
+    count: Int
+    sum: Float
+    average: Float
+}
+
+# Type pour les statistiques des transactions
+type TransactionStats {
+    count: Int
+    sumDepots: Float
+    sumRetraits: Float
+}
+
+# Type d'entrée pour créer/modifier un compte
+input CompteRequest {
+    solde: Float
+    dateCreation: String
+    type: TypeCompte
+}
+
+# Type d'entrée pour ajouter une transaction
+input TransactionRequest {
+    compteId: ID
+    montant: Float
+    date: String
+    type: TypeTransaction
+}
+
+# Définition des requêtes (Query)
+type Query {
+    # Requêtes pour les comptes
+    allComptes: [Compte]
+    compteById(id: ID): Compte
+    totalSolde: SoldeStats
+    
+    # Requêtes pour les transactions
+    compteTransactions(id: ID): [Transaction]
+    allTransactions: [Transaction]
+    transactionStats: TransactionStats
+}
+
+# Définition des mutations (Mutation)
+type Mutation {
+    # Mutations pour les comptes
+    saveCompte(compte: CompteRequest): Compte
+    
+    # Mutations pour les transactions
+    addTransaction(transaction: TransactionRequest): Transaction
+}
